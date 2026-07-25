@@ -40,7 +40,7 @@ The platform features role-based access control, real-time form validation, resp
 | Framework | Next.js 16 (App Router) |
 | Language | TypeScript 5 |
 | Frontend | React 19, Tailwind CSS 4, shadcn/ui |
-| Database | PostgreSQL (Neon) |
+| Database | PostgreSQL (NeonDB) |
 | ORM | Prisma 7.8 |
 | Authentication | NextAuth v4 (JWT + Credentials) |
 | Forms | React Hook Form + Zod validation |
