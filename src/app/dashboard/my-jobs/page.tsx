@@ -16,6 +16,7 @@ import {
   Plus,
   Users,
   Trash2,
+  Pencil,
   ChevronDown,
   ChevronUp,
   CheckCircle2,
@@ -261,6 +262,13 @@ export default function MyJobsPage() {
                     >
                       {job.status}
                     </Badge>
+                    <Link
+                      href={`/dashboard/edit-job/${job.id}`}
+                      className="p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+                      title="Edit job"
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </Link>
                     <button
                       onClick={() => handleDelete(job.id)}
                       disabled={deletingId === job.id}

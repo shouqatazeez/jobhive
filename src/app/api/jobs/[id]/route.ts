@@ -77,3 +77,54 @@ export async function DELETE(
     );
   }
 }
+
+export async function PATCH(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const session = await getServerSession(authOptions);
+
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (session.user.role !== "EMPLOYER") {
+      return NextResponse.json({ error: "Only employers can edit jobs" }, { status: 403 });
+    }
+
+    const { id } = await params;
+    const job = await prisma.job.findUnique({ where: { id } });
+
+    if (!job) {
+      return NextResponse.json({ error: "Job not found" }, { status: 404 });
+    }
+
+    if (job.employerId !== session.user.id) {
+      return NextResponse.json({ error: "You can only edit your own jobs" }, { status: 403 });
+    }
+
+    const body = await req.json();
+    const { title, company, location, type, category, salary, description, requirements, status } = body;
+
+    const updated = await prisma.job.update({
+      where: { id },
+      data: {
+        ...(title && { title }),
+        ...(company && { company }),
+        ...(location && { location }),
+        ...(type && { type }),
+        ...(category && { category }),
+        ...(salary !== undefined && { salary: salary || null }),
+        ...(description && { description }),
+        ...(requirements && { requirements }),
+        ...(status && { status }),
+      },
+    });
+
+    return NextResponse.json(updated);
+  } catch (error) {
+    console.error("Error updating job:", error);
+    return NextResponse.json({ error: "Failed to update job" }, { status: 500 });
+  }
+}
